@@ -2,17 +2,19 @@
 # branch of this fork: develop plus fixes not yet taken upstream. The same steps as nightly.yml's Linux leg,
 # which runs only in the upstream repository; the package is left as an artifact, not published.
 #
-# Starts on a push to a deploy/** branch (the workflow is read from the pushed commit, so it needs no copy
-# on the default branch) and by hand from the Actions tab.
+# Starts on a pull request into a deploy/** base branch of this fork (deploy/base: the develop it is built on).
+# Push and dispatch are listed too, for when the fork's Actions take them; on 2026-12-04 a push did not start it.
 name: DS server build
 
 on:
+  pull_request:
+    branches: ['deploy/**']
   push:
     branches: ['deploy/**']
   workflow_dispatch:
 
 concurrency:
-  group: ds-server-build-${{ github.ref }}
+  group: ds-server-build-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
