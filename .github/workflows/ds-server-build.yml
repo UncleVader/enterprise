@@ -1,0 +1,57 @@
+# The Linux x64 package for the DieselService demo server (oes.dieselservice.com.ua), built from a deploy
+# branch of this fork: develop plus fixes not yet taken upstream. The same steps as nightly.yml's Linux leg,
+# which runs only in the upstream repository; the package is left as an artifact, not published.
+#
+# Starts on a push to a deploy/** branch (the workflow is read from the pushed commit, so it needs no copy
+# on the default branch) and by hand from the Actions tab.
+name: DS server build
+
+on:
+  push:
+    branches: ['deploy/**']
+  workflow_dispatch:
+
+concurrency:
+  group: ds-server-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-x64:
+    name: Linux x64
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - run: bash .github/fetch-submodules.sh
+        shell: bash
+
+      - name: Install build dependencies
+        run: |
+          bash .github/install-packages.sh \
+            build-essential cmake ninja-build pkg-config patchelf \
+            libgtk-3-dev uuid-dev
+
+      - name: Configure
+        run: cmake --preset linux-release -DOES_USE_FIREBIRD=ON -DOES_USE_POSTGRESQL=ON
+
+      - name: Build
+        run: cmake --build --preset linux-release --target appworkspace fileserver appstudio launcher coderunner appserver appcluster appcluster-tray webserver simple-plugin
+
+      - name: Firebird 5 kit
+        run: bash .github/firebird-kit-linux.sh
+
+      - name: Package
+        run: |
+          short=$(git rev-parse --short=9 HEAD)
+          bash .github/nightly/package-linux.sh build/linux-release/bin "oes-ds-linux-x64-$short.tar.gz"
+          echo "PACKAGE=oes-ds-linux-x64-$short.tar.gz" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: oes-ds-linux-x64
+          path: ${{ env.PACKAGE }}
+          retention-days: 7
