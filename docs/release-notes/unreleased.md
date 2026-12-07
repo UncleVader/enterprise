@@ -696,6 +696,10 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
   Try now (#794). A failure nobody takes is reported once, with its call stack, as before. What `ErrorDescription()`
   answers in the Try is the failure's own text, as for one raised in the Try itself: the module and the line it was
   reported at no longer come in front of it.
+- **A command pressed in a list runs on the row the list stands on.** A command whose Parameter type is a reference
+  got its `CommandParameter` from an object form, the object's reference, but from a list form nothing: the list was
+  asked for the value it is bound to rather than the row it stands on. It gets the current row's reference now - the
+  value Select would return - and with no row nothing, as before (#795).
 - **A bold caption is bold in the desktop client too.** A control's font that names a weight, a style or underlining
   but no size of its own - "the same, but bold" - was dropped whole by the desktop client, and the control took its
   parent's font. Such a font is a font now, its size the usual one: a control takes what the text names with its
