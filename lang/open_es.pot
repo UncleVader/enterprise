@@ -18339,3 +18339,13 @@ msgid ""
 "\n"
 "Choose an attribute to take it from, or set the value itself where the parameter allows one - or remove the row."
 msgstr ""
+
+#: src/engine/backend/metaCollection/partial/commonObject.cpp:2931
+#, c-format
+msgid "%s: writing cancelled by the beforeWrite handler of its form"
+msgstr ""
+
+#: src/engine/backend/metaCollection/partial/commonObject.cpp:2985
+#, c-format
+msgid "%s: writing cancelled by the onWrite handler of its form"
+msgstr ""

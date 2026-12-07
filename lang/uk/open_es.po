@@ -18972,3 +18972,13 @@ msgstr ""
 "Рядок '%s' нізвідки не бере значення.\n"
 "\n"
 "Виберіть реквізит, з якого його брати, або задайте саме значення, якщо параметр це дозволяє, - або видаліть рядок."
+
+#: src/engine/backend/metaCollection/partial/commonObject.cpp:2931
+#, c-format
+msgid "%s: writing cancelled by the beforeWrite handler of its form"
+msgstr "%s: запис скасовано обробником beforeWrite його форми"
+
+#: src/engine/backend/metaCollection/partial/commonObject.cpp:2985
+#, c-format
+msgid "%s: writing cancelled by the onWrite handler of its form"
+msgstr "%s: запис скасовано обробником onWrite його форми"
