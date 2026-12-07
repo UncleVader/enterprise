@@ -198,8 +198,8 @@ bool ibValueModelTableBoxColumn::IsColumnShown() const
 
 bool ibValueModelTableBoxColumn::IsReadOnly() const
 {
-	// A view that edits nothing (a Label), or a view-only form: nothing on it is edited.
-	if (m_provider->IsReadOnly() || ibValueControl::IsReadOnly())
+	// A view that edits nothing (a Label), a view-only form, or the column said so (its ReadOnly): nothing on it is edited.
+	if (m_provider->IsReadOnly() || ibValueControl::IsReadOnly() || m_propertyReadOnly->GetValueAsBoolean())
 		return true;
 
 	const ibValueModelTableBox* owner = GetOwner();
@@ -348,6 +348,12 @@ void ibValueModelTableBoxColumn::UpdateCell(const ibDataViewItem& item, ibDataNo
 	// it over the table's own look, as the data view did.
 	ibDataViewItemAttr attr;
 	const bool look = model->GetAttr(item, modelColumn, attr) && !attr.IsDefault();
+	// …and under it the column's own colours (its ForegroundColour, BackgroundColour), where the appearance sets none.
+	const ibColour ownText = m_propertyFG->GetValueAsColour(), ownFill = m_propertyBG->GetValueAsColour();
+	if (ownText.IsOk() && !(look && attr.HasColour()))
+		cell.SetValue(ibProtocol::ibForm::ibTable::TextColour, ownText.ToString());
+	if (ownFill.IsOk() && !(look && attr.HasBackgroundColour()))
+		cell.SetValue(ibProtocol::ibForm::ibTable::BackgroundColour, ownFill.ToString());
 	if (look) {
 		if (attr.HasColour())
 			cell.SetValue(ibProtocol::ibForm::ibTable::TextColour, attr.GetColour().ToString());
@@ -587,6 +593,10 @@ bool ibValueModelTableBoxColumn::ReadData(const ibDataNode& node)
 	//m_propertySortable->SetNodeValue(node.GetProperty(m_propertySortable->GetName()));
 	m_propertyReorderable->SetNodeValue(node.GetProperty(m_propertyReorderable->GetName()));
 	m_propertySource->SetNodeValue(node.GetProperty(m_propertySource->GetName()));
+	m_propertyReadOnly->SetNodeValue(node.GetProperty(m_propertyReadOnly->GetName()));
+	m_propertyFG->SetNodeValue(node.GetProperty(m_propertyFG->GetName()));
+	m_propertyBG->SetNodeValue(node.GetProperty(m_propertyBG->GetName()));
+	m_propertyHeaderFG->SetNodeValue(node.GetProperty(m_propertyHeaderFG->GetName()));
 
 	// A view this version does not know (a later one, or a damaged form) is refused by the property, which keeps the one
 	// it holds: the column is kept, typed into, and the number is said.
@@ -621,6 +631,10 @@ bool ibValueModelTableBoxColumn::WriteData(ibDataNode& node) const
 	//node.SetProperty(m_propertySortable->GetName(), m_propertySortable->GetNodeValue());
 	node.SetProperty(m_propertyReorderable->GetName(), m_propertyReorderable->GetNodeValue());
 	node.SetProperty(m_propertySource->GetName(), m_propertySource->GetNodeValue());
+	node.SetProperty(m_propertyReadOnly->GetName(), m_propertyReadOnly->GetNodeValue());
+	node.SetProperty(m_propertyFG->GetName(), m_propertyFG->GetNodeValue());
+	node.SetProperty(m_propertyBG->GetName(), m_propertyBG->GetNodeValue());
+	node.SetProperty(m_propertyHeaderFG->GetName(), m_propertyHeaderFG->GetNodeValue());
 
 	if (!m_provider->WriteData(node))
 		return false;
