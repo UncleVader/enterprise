@@ -1047,6 +1047,13 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
   that looked the form up - read the whole form back from what had just been stored. A form saved from the copy the
   designer holds now stays held; one saved from another copy is read back as before. Rebuilding a form of a few hundred
   controls through MCP, with the draws collapsed (#682), takes a few seconds instead of a quarter of a minute.
+- **The desktop client draws a burst of changes once (#682).** Every change the server makes by itself - an assistant's
+  call through MCP, work nobody called - tells the client so, and the client drew its frame anew each time: in the
+  studio, every row of the application. An assistant's calls waited for those draws one after another, and the window
+  stopped answering: a form of a few hundred controls rebuilt through MCP took from forty minutes to hours, and now
+  takes seconds. The frame is now asked for once the changes have gone quiet for 150 ms, and at the latest a second
+  after the first of them, so a long run is still seen as it goes. The person's own actions are drawn as before, with
+  the answer to each.
 
 - **MCP: a search's regular expression ignores case in every alphabet**, whatever locale the server runs in:
   `склад` finds *СКЛАДЕ*, `ґанок` *Ґанок*, and `\p{L}` is a letter of any alphabet. The expression is ICU's.
