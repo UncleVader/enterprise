@@ -2929,7 +2929,7 @@ bool ibValueRecordDataObjectHierarchyRef::WriteObject()
 	// A write its form started asks the form's module first, before anything is opened (#770, ibFormWriteScope).
 	ibFormWriteHandler* const writer = ibFormWriteScope::FormOf(this);
 	if (writer != nullptr && !writer->CallBeforeWrite()) {
-		ibBackendCoreException::Error(_("%s: writing cancelled by the beforeWrite handler of its form"), GetSourceCaption());
+		ibBackendRuntimeException::Error(_("%s: writing cancelled by the beforeWrite handler of its form"), GetSourceCaption());
 		return false;
 	}
 
@@ -3304,7 +3304,7 @@ bool ibValueRecordDataObjectRecorderRef::WriteObject(ibDocumentWriteMode writeMo
 	// A write its form started asks the form's module first, before anything is opened (#770, ibFormWriteScope).
 	ibFormWriteHandler* const writer = ibFormWriteScope::FormOf(this);
 	if (writer != nullptr && !writer->CallBeforeWrite()) {
-		ibBackendCoreException::Error(_("%s: writing cancelled by the beforeWrite handler of its form"), GetSourceCaption());
+		ibBackendRuntimeException::Error(_("%s: writing cancelled by the beforeWrite handler of its form"), GetSourceCaption());
 		return false;
 	}
 
