@@ -18992,3 +18992,13 @@ msgstr ""
 "Строка '%s' ниоткуда не берёт значение.\n"
 "\n"
 "Выберите реквизит, из которого его брать, или задайте само значение, если параметр это допускает, - или удалите строку."
+
+#: src/engine/backend/metaCollection/partial/commonObject.cpp:2931
+#, c-format
+msgid "%s: writing cancelled by the beforeWrite handler of its form"
+msgstr "%s: запись отменена обработчиком beforeWrite его формы"
+
+#: src/engine/backend/metaCollection/partial/commonObject.cpp:2985
+#, c-format
+msgid "%s: writing cancelled by the onWrite handler of its form"
+msgstr "%s: запись отменена обработчиком onWrite его формы"
