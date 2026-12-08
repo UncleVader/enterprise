@@ -764,6 +764,11 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
   module and the line it was reported at no longer come in front of it. Any failure is reported so, with the module
   and the line the script met it at, whatever refused - the script's own code, or a refusal from below it (rights, a
   lock, a query, a read that could not go on, a write a handler cancelled, a base that is not open).
+- **A form saved before one numbering opens again.** A form numbers its elements and its attributes with one counter
+  now. One saved before that, with attributes besides its main one, came back with its main attribute and its second
+  attribute under one id: what was bound to the main showed nothing, and a table bound to the second attribute closed
+  the designer when the form was read. The main attribute keeps the id it was saved under, and the form's next id is
+  one nobody holds.
 - **A bold caption is bold in the desktop client too.** A control's font that names a weight, a style or underlining
   but no size of its own - "the same, but bold" - was dropped whole by the desktop client, and the control took its
   parent's font. Such a font is a font now, its size the usual one: a control takes what the text names with its
