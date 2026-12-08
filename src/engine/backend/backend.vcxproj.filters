@@ -564,6 +564,7 @@
     <ClInclude Include="backend_composition.h" />
     <ClInclude Include="choiceLinkResolver.h" />
     <ClInclude Include="choiceRequest.h" />
+    <ClInclude Include="fileRequest.h" />
     <ClInclude Include="propertyManager\property\eventAction.h">
       <Filter>propertyManager\property</Filter>
     </ClInclude>
@@ -1881,6 +1882,7 @@
     </ClCompile>
     <ClCompile Include="choiceLinkResolver.cpp" />
     <ClCompile Include="choiceRequest.cpp" />
+    <ClCompile Include="fileRequest.cpp" />
     <ClCompile Include="system\systemManager.cpp">
       <Filter>system</Filter>
     </ClCompile>
