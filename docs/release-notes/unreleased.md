@@ -452,6 +452,14 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
 
 ## Forms
 
+- **A command on a bar drawn pressed, and a form's code reaching its bar.** A command bar item's new `Checked` draws it
+  pressed on the bar and ticked in a menu, in both clients: a command that turns a mode on and off - goods only,
+  show analogues, view only - shows that the mode is on. It is set in the designer's inspector for how the form opens,
+  and by the form's code when the mode changes; a press only runs the command. The form's code reaches every item and
+  submenu of its bar by name, at any depth, through the form's new `CommandBar` - `CommandBar.ViewOnly.Checked = True`,
+  `CommandBar.Analogues.Visible = False` - and a table's through the table's (`Controls.List.CommandBar`): `Name`,
+  `Caption`, `Tooltip`, `Visible`, `Enabled`, `Checked` and the rest of what the inspector shows, a taken name refused
+  as there.
 - **A table without its grid lines.** A table's new `HorizontalLines` and `VerticalLines`, both on as before, switch
   off the line between two rows and the line between two columns, each by itself: a list of names reads as a list, a
   table of one or two columns stands unboxed. The header and the footer keep their own lines, the current row and cell
