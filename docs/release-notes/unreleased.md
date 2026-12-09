@@ -209,6 +209,11 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
   with it. `SaveFile(source, name)` — the source `BinaryData` or a server file — puts the file where the person keeps
   it: the desktop's save dialog, the browser's save, and True when saved, False when cancelled; where there is no
   window it is the error printing raises. The desktop's save dialog now offers the file's name, as the browser's did.
+- **A sheet wider than the page is printed across one page.** `SpreadsheetDocument.AutoScale`, False until a script
+  says otherwise: a sheet composed for paper — an act with forty narrow columns — turns it on, and its printout and its
+  PDF shrink it, only ever smaller, until its columns go across one page, the rows following the same scale; a sheet
+  narrower than the page keeps its size. On the desktop the preview opens with *Fit to page width* ticked for it, and
+  clearing the box prints it at its size. The document's, as `ReadOnly` is: not saved with the sheet.
 - **The code editor goes to a definition.** F12 on the name of a procedure or a function — or *Go to definition* in
   the editor's menu — opens the module it is written in, this one or another (a shared module, an object's, a
   manager's), with its line selected; a method of the platform has nowhere to go. A line opened from the messages or
