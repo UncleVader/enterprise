@@ -612,7 +612,11 @@ bool ibValueSpreadsheetDocument::CallAsProc(const long lMethodNum, ibValue** paP
 		const ibSheetFormat* const format = ibSheetFormatFor(fileName);
 		if (format == nullptr || !format->CanWrite())
 			ibBackendRuntimeException::Error(_("SpreadsheetDocument: no format writes the file '%s'"), fileName);
-		if (!format->WriteFile(fileName, ShownDescription(*m_spreadsheetDoc)))
+		// the sheet as shown, in a document of its own that says how it goes on paper (AutoScale, #809)
+		ibSpreadsheetObject shown;
+		shown.GetSpreadsheetDesc() = ShownDescription(*m_spreadsheetDoc);
+		shown.EnableAutoScale(m_spreadsheetDoc->AutoScaleEnabled());
+		if (!format->WriteDocumentFile(fileName, shown))
 			ibBackendRuntimeException::Error(_("SpreadsheetDocument: writing to the file '%s' failed"), fileName);
 		return true;
 	}
