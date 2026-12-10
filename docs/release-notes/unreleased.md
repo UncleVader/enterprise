@@ -214,6 +214,13 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
   PDF shrink it, only ever smaller, until its columns go across one page, the rows following the same scale; a sheet
   narrower than the page keeps its size. On the desktop the preview opens with *Fit to page width* ticked for it, and
   clearing the box prints it at its size. The document's, as `ReadOnly` is: not saved with the sheet.
+- **A sheet holds pictures over its cells.** A picture — PNG or SVG — stands on two corners, each a cell and an offset
+  in pixels inside it, and fills its place stretched, proportionally (its sides kept, in the middle) or at its own
+  size. It is stored with the sheet and drawn over the cells on the desktop, in the browser, in the printout, in a
+  PDF and in an XLSX (an anchored drawing). A template's area takes the pictures whose top left corner stands in it,
+  and `Put` and `Join` place them with its cells, so a print form's diagram or logo comes out where the template has
+  it. In the template editor *Insert picture...* in a cell's menu puts one over the selected cells, *Delete* takes
+  the selected cells' pictures away; over MCP `sheet_picture` does both.
 - **The code editor goes to a definition.** F12 on the name of a procedure or a function — or *Go to definition* in
   the editor's menu — opens the module it is written in, this one or another (a shared module, an object's, a
   manager's), with its line selected; a method of the platform has nowhere to go. A line opened from the messages or
