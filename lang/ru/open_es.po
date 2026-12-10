@@ -19327,3 +19327,20 @@ msgstr "Поиск: не удалось прочитать %s %s"
 #: src/engine/backend/metaCollection/attribute/metaAttributeObject.h
 msgid "The base's full-text search finds records by the words of this field. Offered for a string field of a catalog, a document or a chart, and of their tabular sections. A record's words are indexed when it is written, in the same transaction; records written before the flag was switched on are indexed by Administration - Full-text search index - Update index (or FullTextSearch.UpdateIndex)."
 msgstr "Полнотекстовый поиск базы находит записи по словам этого поля. Доступно для строкового поля справочника, документа или плана и их табличных частей. Слова записи индексируются при её записи, в той же транзакции; записи, записанные до включения флага, индексирует Администрирование - Индекс полнотекстового поиска - Обновить индекс (или FullTextSearch.UpdateIndex)."
+
+#: src/engine/frmclient/win/editor/gridEditor/gridEditor.cpp
+msgid "Insert picture..."
+msgstr "Вставить картинку..."
+
+#: src/engine/frmclient/win/editor/gridEditor/gridEditor.cpp
+msgid "Insert picture"
+msgstr "Вставка картинки"
+
+#: src/engine/frmclient/win/editor/gridEditor/gridEditor.cpp
+msgid "Pictures (*.png;*.svg)|*.png;*.svg"
+msgstr "Картинки (*.png;*.svg)|*.png;*.svg"
+
+#: src/engine/frmclient/win/editor/gridEditor/gridEditor.cpp
+#, c-format
+msgid "The file '%s' is neither a PNG nor an SVG picture."
+msgstr "Файл '%s' не является картинкой PNG или SVG."
