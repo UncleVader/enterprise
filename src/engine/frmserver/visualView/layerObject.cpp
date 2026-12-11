@@ -12,6 +12,11 @@ const ibMetaData* ibValueLayerObject::GetMetaData() const
 	return owner != nullptr ? owner->GetMetaData() : nullptr;
 }
 
+bool ibValueLayerObject::ChangeChildPosition(ibValueLayerObject* child, unsigned int pos)
+{
+	return ibPropertyObjectHelper::ChangeChildPosition(child, pos);
+}
+
 #include "backend/propertyManager/propertyMembers.h"   // ibAppendPropertyMembers, ibSetPropertyMember
 #include "frmserver/frmserver_exception.h"             // ibFrmServerException — a write the owner refused, said
 
