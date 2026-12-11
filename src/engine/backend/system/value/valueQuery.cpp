@@ -470,11 +470,11 @@ ibValue ibValueQuerySelect::ToTree()
 	const ibValue keep(tree);
 
 	// The columns ToTable gives: one per output column, by its name and type.
-	std::vector<ibModelId> ids;
+	std::vector<unsigned int> ids;
 	ids.reserve(m_schema.size());
 	for (const ibQueryLowering::ibQueryOutputColumn& oc : m_schema) {
 		const auto* const added = tree->GetColumnCollection()->AddColumn(oc.m_name, oc.GetTypeDesc(), oc.m_name);
-		ids.push_back(added != nullptr ? added->GetColumnId() : ibModelId());
+		ids.push_back(added != nullptr ? added->GetColumnID() : 0u);
 	}
 
 	// A row for the node `node` stands on (null — the one this selection stands on), under `parent` (null — the top). Made
