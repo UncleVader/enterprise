@@ -1395,6 +1395,10 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
   shows — cleared it, put areas into it, set a parameter — left both clients with the sheet they had read before: a
   report the module filled stayed blank. The box on the form now says the sheet changed, and the client reads it
   again (#862).
+- **A function value calls the functions of its module.** One written inside another function, and calling a
+  function of the same module by name, gave it the wrong variables: the call failed with "Outer frame not bound", or
+  read and changed a captured variable in place of the module's own with nothing said. It ran so from a form it was
+  handed to, from another module, and in `Select` and `Where` (#821).
 - **A large report is shown in the browser, and scrolls.** A sheet of more than about 124 000 cells was not drawn: its
   end was counted by handing every cell to one call, which the browser refuses past that many, and the sheet stayed
   under *Composing...* for good. Read a part at a time, each part made every cell before it again - a second for a
