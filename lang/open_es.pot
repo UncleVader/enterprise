@@ -18698,3 +18698,15 @@ msgstr ""
 #, c-format
 msgid "The file '%s' is neither a PNG nor an SVG picture."
 msgstr ""
+
+#: src/engine/backend/metaCollection/metaObjectMetadata.h
+msgid "Application version"
+msgstr ""
+
+#: src/engine/backend/metaCollection/metaObjectMetadata.h
+msgid "This release of the application, as its author numbers it: code reads it as Metadata.Version, and the window shows it small beside its title. Empty: no version is shown."
+msgstr ""
+
+#: src/engine/webserver/www/src/window/window.js
+msgid "Platform version"
+msgstr ""

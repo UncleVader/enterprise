@@ -56,6 +56,16 @@ constexpr ibMetadataKind s_metadataKinds[] = {
 	{ ibT("Sequences"),                   g_metaSequenceCLSID },
 };
 
+// …and after the kinds, what a script asks of the application itself — its name, its caption in the session's language and
+// its version (ibValueMetaObjectApplication::GetApplicationVersion). Numbered after the kinds, in this order.
+enum ibMetadataOwn {
+	ibMetadataName,
+	ibMetadataSynonym,
+	ibMetadataVersion,
+};
+
+constexpr const ibChar* s_metadataOwn[] = { ibT("Name"), ibT("Synonym"), ibT("Version") };
+
 } // namespace
 
 ibValueModuleManager::ibValueMetadataUnit::ibValueMetadataUnit(ibMetaData* metaData) :
@@ -75,6 +85,8 @@ void ibValueModuleManager::ibValueMetadataUnit::FillMembers(ibMemberTable& helpe
 	// lossless-in-practice. static_cast makes it explicit (silences C4305/C4309 on the std::uint64_t clsid).
 	for (const ibMetadataKind& kind : s_metadataKinds)
 		helper.AppendProp(kind.m_name, true, false, static_cast<long>(kind.m_clsid));
+	for (const ibChar* own : s_metadataOwn)
+		helper.AppendProp(own, true, false, static_cast<long>(ibNOT_FOUND));
 }
 
 //****************************************************************************
@@ -88,10 +100,30 @@ bool ibValueModuleManager::ibValueMetadataUnit::SetPropVal(const long lPropNum, 
 
 bool ibValueModuleManager::ibValueMetadataUnit::GetPropVal(const long lPropNum, ibValue& pvarPropVal)//attribute value
 {
-	if (lPropNum < 0 || lPropNum >= (long)std::size(s_metadataKinds))
+	if (lPropNum < 0)
 		return false;
-	pvarPropVal = new ibValueMetadataCollection(s_metadataKinds[lPropNum].m_clsid, m_metaData);
-	return true;
+	if (lPropNum < (long)std::size(s_metadataKinds)) {
+		pvarPropVal = new ibValueMetadataCollection(s_metadataKinds[lPropNum].m_clsid, m_metaData);
+		return true;
+	}
+	const ibValueMetaObject* const root = m_metaData->GetRootMetaObject();
+	if (root == nullptr)
+		return false;
+	switch (static_cast<ibMetadataOwn>(lPropNum - (long)std::size(s_metadataKinds))) {
+	case ibMetadataName:
+		pvarPropVal = root->GetName();
+		return true;
+	case ibMetadataSynonym:
+		pvarPropVal = root->GetSynonym();
+		return true;
+	case ibMetadataVersion: {
+		// An external report's or data tool's own Metadata has no application, and no version.
+		const ibValueMetaObjectApplication* const application = CastValue<ibValueMetaObjectApplication>(root);
+		pvarPropVal = application != nullptr ? application->GetApplicationVersion() : ibString();
+		return true;
+	}
+	}
+	return false;
 }
 
 //**********************************************************************
