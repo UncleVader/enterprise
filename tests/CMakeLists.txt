@@ -79,6 +79,7 @@ add_executable(oes_tests
     test_firebirdQuickTransaction.cpp
     test_firebirdDates.cpp
     test_firebirdNumbers.cpp
+    test_firebirdPageSize.cpp
     test_firebirdZoneRules.cpp
     test_logger.cpp
     test_dbTaxonomy.cpp
