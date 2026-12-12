@@ -399,13 +399,13 @@ class ibSubSystemWindow : public ibWindow {
 			int bitmap_offset = 0;
 			const ibSectionsView view = m_mainWindow->GetView();
 
-			if (view == ibSectionsView::Pictures) {
-				// The picture alone, in the middle of the button; the caption is its tooltip (ApplyView).
-				if (m_bitmap.IsOk())
-					dc.DrawBitmap(m_bitmap,
-						tab_x + (tab_width - m_bitmap.GetLogicalWidth()) / 2,
-						drawn_tab_yoff + (drawn_tab_height / 2) - (m_bitmap.GetLogicalHeight() / 2),
-						true);
+			if (view == ibSectionsView::Pictures && m_bitmap.IsOk()) {
+				// The picture alone, in the middle of the button; the caption is its tooltip (ApplyView). A section with no
+				// picture says its caption, as in the captions' view: a blank button names nothing.
+				dc.DrawBitmap(m_bitmap,
+					tab_x + (tab_width - m_bitmap.GetLogicalWidth()) / 2,
+					drawn_tab_yoff + (drawn_tab_height / 2) - (m_bitmap.GetLogicalHeight() / 2),
+					true);
 				dc.DestroyClippingRegion();
 				return;
 			}

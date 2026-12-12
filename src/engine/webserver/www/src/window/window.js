@@ -77,7 +77,7 @@ export class ClientWindow {
 		logo.src = 'styles/logo.png';
 		logo.alt = 'OES';
 		this.title = document.createElement('h1');
-		// The versions, small beside the title: the application's own and the platform's that serves it.
+		// The versions, small beside the title: the application's compatibility version and the platform's that serves it.
 		this.versions = document.createElement('small');
 		this.versions.className = 'versions';
 		this.menu = document.createElement('nav');
@@ -204,14 +204,14 @@ export class ClientWindow {
 	}
 
 	/**
-	 * The versions beside the title: the application's, when it has one, then the platform's; each named on hover.
+	 * The versions beside the title: the application's compatibility version, then the platform's; each named on hover.
 	 * @param {ProtocolNode} frame
 	 */
 	drawVersions(frame) {
-		const application = String(frame.Version ?? '');
+		const compatibility = String(frame.Version ?? '');
 		const platform = String(frame.Platform ?? '');
-		this.versions.textContent = [application, platform !== '' ? `OES ${platform}` : ''].filter(Boolean).join(' · ');
-		this.versions.title = [application !== '' ? `${_('Application version')}: ${application}` : '',
+		this.versions.textContent = [compatibility, platform !== '' ? `OES ${platform}` : ''].filter(Boolean).join(' · ');
+		this.versions.title = [compatibility !== '' ? `${_('Compatibility')}: ${compatibility}` : '',
 			platform !== '' ? `${_('Platform version')}: ${platform}` : ''].filter(Boolean).join('\n');
 	}
 

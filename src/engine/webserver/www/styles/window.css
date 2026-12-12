@@ -158,7 +158,8 @@ html, body {
 	padding: 0;
 }
 
-.sections.pictures .section .title,
+/* A section with no picture keeps its title in the pictures' view: a blank button names nothing. */
+.sections.pictures .section:has(img) .title,
 .sections.captions .section img {
 	display: none;
 }
@@ -257,7 +258,9 @@ html, body {
 		grid-template-areas: "header" "toolbar" "sections" "tabs" "views" "messages" "status";
 	}
 
-	.sections {
+	/* The strip is as wide as the window in every view: pictures alone narrow a column, not a row. */
+	.sections,
+	.sections.pictures {
 		flex-direction: row;
 		width: auto;
 		overflow-x: auto;

@@ -443,16 +443,16 @@ public:
 	};
 
 	ibDocBottomStatusBar() = default;
-
-	// The versions the frame names (ibProtocol::ibFrame::Version, Platform) — the field sized to what it says, as the
-	// browser draws them small beside its title: a native title bar takes no second font.
-	void SetVersions(const wxString& application, const wxString& platform);
 	ibDocBottomStatusBar(wxWindow* parent,
 		wxWindowID id = wxID_ANY,
 		long style = wxSTB_DEFAULT_STYLE,
 		const wxString& name = wxStatusBarNameStr);
 
 protected:
+
+	// A field's text changed. The versions' field (ibProtocol::ibFrame::Version, Platform) takes the width of what it
+	// says, as the browser draws them small beside its title: a native title bar takes no second font.
+	virtual void DoUpdateStatusText(int number) override;
 
 	// The lamp that only the assistant field draws — lit while it says something.
 	virtual void DrawStatusField(wxDC& dc, const wxRect& rect, int n, int flags) override;

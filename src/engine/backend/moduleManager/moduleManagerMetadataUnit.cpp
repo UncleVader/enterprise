@@ -57,7 +57,7 @@ constexpr ibMetadataKind s_metadataKinds[] = {
 };
 
 // …and after the kinds, what a script asks of the application itself — its name, its caption in the session's language and
-// its version (ibValueMetaObjectApplication::GetApplicationVersion). Numbered after the kinds, in this order.
+// its version - the compatibility version, a number (ibMetaData::GetVersion). Numbered after the kinds, in this order.
 enum ibMetadataOwn {
 	ibMetadataName,
 	ibMetadataSynonym,
@@ -114,12 +114,9 @@ bool ibValueModuleManager::ibValueMetadataUnit::GetPropVal(const long lPropNum, 
 	case ibMetadataSynonym:
 		pvarPropVal = root->GetSynonym();
 		return true;
-	case ibMetadataVersion: {
-		// An external report's or data tool's own Metadata has no application, and no version.
-		const ibValueMetaObjectApplication* const application = CastValue<ibValueMetaObjectApplication>(root);
-		pvarPropVal = application != nullptr ? application->GetApplicationVersion() : ibString();
+	case ibMetadataVersion:
+		pvarPropVal = m_metaData->GetVersion();
 		return true;
-	}
 	}
 	return false;
 }

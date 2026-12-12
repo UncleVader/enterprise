@@ -2405,13 +2405,10 @@ void ibClientHost::DrawFrame(ibClientFrame* frame, ibDataNode& state, ibDataNode
 	state.SetValue(ibProtocol::ibFrame::Title, frame->GetTitle());
 	state.SetValue(ibProtocol::ibFrame::Status, frame->GetStatusText());
 	const ibMetaData* const metaData = frame->GetSession()->GetMetaData();
-	// The versions drawn small beside the title: the application's own (none for one without), and the platform's — its
-	// version and the build's number (core/build.h).
-	const ibValueMetaObjectApplication* const application =
-		metaData != nullptr ? CastValue<ibValueMetaObjectApplication>(metaData->GetRootMetaObject()) : nullptr;
-	state.SetValue(ibProtocol::ibFrame::Version, application != nullptr ? application->GetApplicationVersion() : ibString());
-	state.SetValue(ibProtocol::ibFrame::Platform, ibString::Format(ibT("%d.%d.%d.%u"),
-		OES_VERSION_MAJOR, OES_VERSION_MINOR, OES_VERSION_RELEASE, GetBuildId()));
+	// The versions drawn small beside the title: the application's compatibility version — the platform behaviour it runs
+	// in — and the platform's own, its version and the build's number (core/build.h).
+	state.SetValue(ibProtocol::ibFrame::Version, metaData != nullptr ? FormatVersion(metaData->GetVersion()) : ibString());
+	state.SetValue(ibProtocol::ibFrame::Platform, ibString::Format(ibT("%s.%u"), FormatVersion(GetBuildVersion()), GetBuildId()));
 	// The language the session reads text in — drawn on its worker, so its own: a caption sent whole (an inspector's
 	// Synonym) is read by the client in it, as the desktop's grid read it in the application's.
 	state.SetValue(ibProtocol::ibFrame::Language, ibBackendLocalization::GetUserLanguage());

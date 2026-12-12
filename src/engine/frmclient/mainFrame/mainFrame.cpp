@@ -1153,10 +1153,13 @@ void ibFrontendMainFrame::Draw(const ibProtocolNode& answer)
 	}
 	if (GetStatusBar() != nullptr && (whole || patch.Has(ibProtocol::ibFrame::Status)))
 		SetStatusText(frame.GetString(ibProtocol::ibFrame::Status));
-	if (whole || patch.Has(ibProtocol::ibFrame::Version) || patch.Has(ibProtocol::ibFrame::Platform)) {
-		// The bar is the one this frame made (its constructor), so it is that bar's.
-		if (wxStatusBar* const bar = GetStatusBar())
-			static_cast<ibDocBottomStatusBar*>(bar)->SetVersions(frame.GetString(ibProtocol::ibFrame::Version), frame.GetString(ibProtocol::ibFrame::Platform));
+	if (GetStatusBar() != nullptr && (whole || patch.Has(ibProtocol::ibFrame::Version) || patch.Has(ibProtocol::ibFrame::Platform))) {
+		// The application's version, then the platform's that serves it.
+		wxString versions = frame.GetString(ibProtocol::ibFrame::Version);
+		const wxString platform = frame.GetString(ibProtocol::ibFrame::Platform);
+		if (!platform.IsEmpty())
+			versions += (versions.IsEmpty() ? wxString() : wxString(wxT(" \u00B7 "))) + wxT("OES ") + platform;
+		SetStatusText(versions, ibDocBottomStatusBar::FieldVersions);
 	}
 
 	if (whole || patch.Has(ibProtocol::ibFrame::Menu))
@@ -2420,9 +2423,9 @@ const int kAssistantFieldWidth = 210;
 ibDocBottomStatusBar::ibDocBottomStatusBar(wxWindow* parent, wxWindowID id, long style, const wxString& name)
 	: ibStatusBar(parent, id, style, name)
 {
-	// -1 is "share what is left"; a positive number is a fixed width. So the message
-	// grows with the window and the lamp keeps its place at the right-hand end.
-	const int widths[FieldCount] = { -1, 0, kAssistantFieldWidth };
+	// -1 is "share what is left"; a positive number is a fixed width. So the message grows with the window, and the
+	// fields after it take a width only once they say something (DoUpdateStatusText).
+	const int widths[FieldCount] = { -1, 0, 0 };
 	SetFieldsCount(FieldCount);
 	SetStatusWidths(FieldCount, widths);
 
@@ -2432,17 +2435,17 @@ ibDocBottomStatusBar::ibDocBottomStatusBar(wxWindow* parent, wxWindowID id, long
 	SetStatusStyles(FieldCount, styles);
 }
 
-void ibDocBottomStatusBar::SetVersions(const wxString& application, const wxString& platform)
+void ibDocBottomStatusBar::DoUpdateStatusText(int number)
 {
-	wxString text = application;
-	if (!platform.IsEmpty())
-		text += (text.IsEmpty() ? wxString() : wxString(wxT(" \u00B7 "))) + wxT("OES ") + platform;
-	if (text == GetStatusText(FieldVersions))
-		return;
-	SetStatusText(text, FieldVersions);
-	// Its width, the text's and a margin each side; none when there is nothing to say.
-	const int widths[FieldCount] = { -1, text.IsEmpty() ? 0 : GetTextExtent(text).GetWidth() + 16, kAssistantFieldWidth };
-	SetStatusWidths(FieldCount, widths);
+	if (number == FieldVersions || number == FieldAssistant) {
+		// The versions as wide as their text with a margin each side, the lamp its own width - each none while it says
+		// nothing: with the assistant off the versions stand at the right-hand end.
+		const wxString versions = GetStatusText(FieldVersions);
+		const int widths[FieldCount] = { -1, versions.IsEmpty() ? 0 : GetTextExtent(versions).GetWidth() + 16,
+			GetStatusText(FieldAssistant).IsEmpty() ? 0 : kAssistantFieldWidth };
+		SetStatusWidths(FieldCount, widths);
+	}
+	ibStatusBar::DoUpdateStatusText(number);
 }
 
 void ibDocBottomStatusBar::DrawStatusField(wxDC& dc, const wxRect& rect, int n, int flags)
