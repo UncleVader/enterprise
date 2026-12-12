@@ -69,6 +69,10 @@ public:
 	// Metadata, shared through GetOwnerFrame() (borrow the owner form's).
 	virtual const ibMetaData* GetMetaData() const override;
 
+	// A child put at `pos` among its siblings — the twin of ibValueFrame::ChangeChildPosition, over the helper's
+	// mechanism. Nothing else answers for the move: a layer is stored with its form, and whoever moved it stores it.
+	bool ChangeChildPosition(ibValueLayerObject* child, unsigned int pos);
+
 	// Its name changed — the bar's members are its entries by their names (ibValueCommandBar): named anew.
 	virtual void OnPropertyChanged(ibProperty* property, const ibVariant& oldValue, const ibVariant& newValue) override;
 
