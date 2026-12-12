@@ -512,6 +512,10 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
   off the line between two rows and the line between two columns, each by itself: a list of names reads as a list, a
   table of one or two columns stands unboxed. The header and the footer keep their own lines, the current row and cell
   their highlight, a row its height; both clients draw it alike.
+- **A table column can be read-only and have its own colours.** A column's new `ReadOnly` shows its cells as an input
+  would but opens no editor on them: nothing is typed, chosen or cleared, and the column stays an input. Its new
+  `ForegroundColour` and `BackgroundColour` colour its cells (a conditional appearance that sets a colour is drawn over
+  them), and `HeaderForegroundColour` colours its title in the header; both clients draw them alike.
 - **A sheet's click hands its handler the value of the cell.** `OnDetailProcessing` gains `Details`, before
   `StandardProcessing`: the value the cell was composed from (its details parameter's), Undefined for a cell with none.
   A handler opens it, or a report filtered by it, without rebuilding the cell from its row and column; existing
