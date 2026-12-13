@@ -262,6 +262,8 @@ TEST_F(FormAttributeChoice, ARowHoldingItsValueNarrowsByIt)
 	const ibValue held = condition.m_parameters.at(wxT("Closed"));
 	EXPECT_EQ(held.GetType(), ibValueTypes::TYPE_BOOLEAN);
 	EXPECT_FALSE(held.GetBoolean());
+}
+
 //*************************************************************************************************
 //*                            What belongs to the item being edited (#877)                       *
 //*************************************************************************************************
