@@ -1424,3 +1424,7 @@ Since [v2.0.0-preview.1](v2.0.0-preview.1.md).
 - **"Select data type" names an object by its title.** A field of several types asks which one first, and the list read
   `CatalogRef.Garages`, `DocumentRef.Repair` - the application's names. An object's reference is offered by the
   object's title, as the window of what is generated names it; other types keep their names.
+- **A document is written in the mode its `BeforeWrite` leaves.** The handler takes `WriteMode` and `PostingMode`, and a
+  mode it set was lost: an order its module turns from a posting into a plain write until the order is closed was posted
+  with its movements. Now the write goes on in the mode left there, as it does with `Cancel`; a write turned into a
+  posting passes the checks of a posting, and a load is written as it is given.
