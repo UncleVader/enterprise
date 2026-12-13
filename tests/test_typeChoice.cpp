@@ -9,7 +9,8 @@
 #include <gtest/gtest.h>
 
 #include <memory>
-#include <vector>
+#include <set>
+#include <string>
 
 #include <wx/init.h>
 
@@ -28,16 +29,19 @@
 
 namespace {
 
-// THE PERSON: reads the captions offered and takes the last of them.
+// THE PERSON: reads the captions offered and takes the one wanted.
 struct PickingFrame : KeyFrame {
 	using KeyFrame::KeyFrame;
-	std::vector<ibString> m_offered;
+	ibString m_wanted;
+	std::set<std::string> m_offered;
 
 protected:
 	bool DoRequest(const ibDataNode& request, ibDataNode& response) override {
 		for (const ibDataNode& item : request.Children()) {
-			m_offered.push_back(item.GetValue<ibString>(ibProtocol::ibRequest::ibChoice::Caption));
-			response.SetValue(ibProtocol::ibRequest::ibChoice::Id, item.GetValue<std::int32_t>(ibProtocol::ibRequest::ibChoice::Id));
+			const ibString caption = item.GetValue<ibString>(ibProtocol::ibRequest::ibChoice::Caption);
+			m_offered.insert(caption.ToStdString());
+			if (caption == m_wanted)
+				response.SetValue(ibProtocol::ibRequest::ibChoice::Id, item.GetValue<std::int32_t>(ibProtocol::ibRequest::ibChoice::Id));
 		}
 		return true;
 	}
@@ -111,9 +115,10 @@ TEST_F(TypeChoice, AnObjectsReferenceIsOfferedByItsTitle)
 	offered.AppendMetaType(ofGarage);
 	offered.AppendMetaType(ofRepair);
 
+	// In whatever order the description holds its types.
+	frame.m_wanted = wxT("Kinds of repair");
 	EXPECT_EQ(ibTypeControlFactory::ShowSelectType(cfg, offered), ofRepair);
-	ASSERT_EQ(frame.m_offered.size(), 3u);
-	EXPECT_EQ(frame.m_offered[0], ibString(wxT("String")));
-	EXPECT_EQ(frame.m_offered[1], ibString(wxT("Garages of the town")));
-	EXPECT_EQ(frame.m_offered[2], ibString(wxT("Kinds of repair")));
+	EXPECT_EQ(frame.m_offered, (std::set<std::string>{ "String", "Garages of the town", "Kinds of repair" }));
+	frame.m_wanted = wxT("Garages of the town");
+	EXPECT_EQ(ibTypeControlFactory::ShowSelectType(cfg, offered), ofGarage);
 }
